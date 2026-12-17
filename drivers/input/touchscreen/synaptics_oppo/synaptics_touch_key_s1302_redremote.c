@@ -238,7 +238,7 @@ static ssize_t rmidev_sysfs_release_store(struct device *dev,
 		return -EINVAL;
 	}
 
-	if (sscanf(buf, "%u", &input) != 1)
+	if (sscanf(buffer, "%u", &input) != 1)
 			return -EINVAL;
 
 	if (input != 1)
