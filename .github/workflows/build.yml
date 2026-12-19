@@ -17,7 +17,7 @@ jobs:
           # 填你自己的公开内核仓库地址和分支
           kernel-url: https://github.com/hjc-code/android_kernel_oppo_msm8937
           kernel-branch: main
-          config: lineage_A57_defconfig
+          config: lineageos_A57_defconfig
           arch: arm64
 
           # 工具链选择（k4.9 常用配置）
