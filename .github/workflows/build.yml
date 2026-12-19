@@ -23,7 +23,7 @@ jobs:
           # 工具链选择（k4.9 常用配置）
           # 1. 如果纯 GCC 4.9 编译：只留 aosp-gcc: true，把下面两行 clang 删掉
           # 2. 如果 Clang + GCC 混合编译：三行都保留
-          aosp-gcc: true
+          aosp-gcc: false
           aosp-clang: true
           android-version: 13
           aosp-clang-version: r450784d
