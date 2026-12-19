@@ -25,8 +25,8 @@ jobs:
           # 2. 如果 Clang + GCC 混合编译：三行都保留
           aosp-gcc: true
           aosp-clang: true
-          aosp-clang-version: r383902
-
+          android-version: 13
+          aosp-clang-version: r450784d
           # 可选功能
           ccache: true          # 开启缓存，下次编译快很多
           anykernel3: true      # 编译完自动打包成 AnyKernel3 卡刷包
