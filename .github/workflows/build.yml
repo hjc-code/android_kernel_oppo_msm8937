@@ -32,6 +32,6 @@ jobs:
           extra-make-args: '["LLVM=1", "LLVM_IAS=1"]'
           # 可选功能
           ccache: true          # 开启缓存，下次编译快很多
-          anykernel3: false      # 编译完自动打包成 AnyKernel3 卡刷包
+          anykernel3: true      # 编译完自动打包成 AnyKernel3 卡刷包
           ksu: false            # 需要自动集成 KernelSU 就改成 true
           release: false        # 需要编译完自动发到 Releases 就改成 true
