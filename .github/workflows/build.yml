@@ -17,7 +17,7 @@ jobs:
           repository: hjc-code/android_kernel_oppo_msm8937
           ref: lineage-22.1
           submodules: recursive
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Build
         uses: dabao1955/kernel_build_action@main
