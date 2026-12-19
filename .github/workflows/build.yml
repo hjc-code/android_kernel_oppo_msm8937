@@ -24,9 +24,8 @@ jobs:
           # 1. 如果纯 GCC 4.9 编译：只留 aosp-gcc: true，把下面两行 clang 删掉
           # 2. 如果 Clang + GCC 混合编译：三行都保留
           aosp-gcc: false
-          aosp-clang: true
-          android-version: 13
-          aosp-clang-version: r450784d
+          aosp-clang: false
+          other-clang-url: https://github.com/ZyCromerZ/Clang/releases/download/14.0.6-20240212-release/Clang-14.0.6-20240212.tar.gz
           # 可选功能
           ccache: true          # 开启缓存，下次编译快很多
           anykernel3: true      # 编译完自动打包成 AnyKernel3 卡刷包
