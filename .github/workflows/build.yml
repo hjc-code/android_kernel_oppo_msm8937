@@ -1,0 +1,34 @@
+name: Build Kernel (k4.9)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-kernel:
+    name: Build Kernel
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Build
+        uses: dabao1955/kernel_build_action@main
+        with:
+          # 填你自己的公开内核仓库地址和分支
+          kernel-url: https://github.com/hjc-code/android_kernel_oppo_msm8937
+          kernel-branch: main
+          config: lineage_A57_defconfig
+          arch: arm64
+
+          # 工具链选择（k4.9 常用配置）
+          # 1. 如果纯 GCC 4.9 编译：只留 aosp-gcc: true，把下面两行 clang 删掉
+          # 2. 如果 Clang + GCC 混合编译：三行都保留
+          aosp-gcc: true
+          aosp-clang: true
+          aosp-clang-version: r383902
+
+          # 可选功能
+          ccache: true          # 开启缓存，下次编译快很多
+          anykernel3: true      # 编译完自动打包成 AnyKernel3 卡刷包
+          ksu: false            # 需要自动集成 KernelSU 就改成 true
+          release: false        # 需要编译完自动发到 Releases 就改成 true
