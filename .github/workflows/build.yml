@@ -11,18 +11,22 @@ jobs:
     name: Build Kernel
     runs-on: ubuntu-22.04
     steps:
+      - name: Checkout kernel with submodules
+        uses: actions/checkout@v4
+        with:
+          repository: hjc-code/android_kernel_oppo_msm8937
+          ref: lineage-22.1
+          submodules: recursive
+          fetch-depth: 0
+
       - name: Build
         uses: dabao1955/kernel_build_action@main
         with:
-          # 填你自己的公开内核仓库地址和分支
-          kernel-url: https://github.com/hjc-code/android_kernel_oppo_msm8937
+          kernel-url: ./
           kernel-branch: lineage-22.1
           config: lineageos_A57_defconfig
           arch: arm64
-
-          # 工具链选择（k4.9 常用配置）
-          # 1. 如果纯 GCC 4.9 编译：只留 aosp-gcc: true，把下面两行 clang 删掉
-          # 2. 如果 Clang + GCC 混合编译：三行都          aosp-gcc: false
+          aosp-gcc: false
           aosp-clang: false
           other-clang-url: https://github.com/ZyCromerZ/Clang/releases/download/14.0.6-20240212-release/Clang-14.0.6-20240212.tar.gz
           other-gcc64-url: https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9.git
@@ -30,8 +34,7 @@ jobs:
           other-gcc32-url: https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9.git
           other-gcc32-branch: lineage-19.1
           extra-make-args: '["LLVM=1", "LLVM_IAS=1"]'
-          # 可选功能
-          ccache: true          # 开启缓存，下次编译快很多
-          anykernel3: true      # 编译完自动打包成 AnyKernel3 卡刷包
-          ksu: false            # 需要自动集成 KernelSU 就改成 true
-          release: false        # 需要编译完自动发到 Releases 就改成 true
+          ccache: true
+          anykernel3: true
+          ksu: false
+          release: false
